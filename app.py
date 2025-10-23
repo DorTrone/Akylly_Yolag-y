@@ -1,3 +1,4 @@
+'''Bismillah'''
 from flask import Flask, render_template_string, jsonify, request
 import math
 import requests
@@ -8,7 +9,6 @@ import re
 
 app = Flask(__name__)
 
-# СТАМБУЛ КООРДИНАТЛАРЫ
 POINTS = {
     'A': (41.001460, 28.949820),
     '1': (41.036981, 28.985563),
@@ -30,7 +30,6 @@ NAMES = {
     '6': 'N6', '7': 'N7', '8': 'N8', '9': 'N9', '10': 'N10',
 }
 
-# ULAG GÖRNÜŞLERI
 TRANSPORT = {
     'car': {
         'name': 'Awtoulag',
@@ -58,7 +57,6 @@ TRANSPORT = {
     }
 }
 
-# ÝOL ŞERTLERI
 ROAD_CONDITIONS = {
     'perfect': {'name': 'Ajaýyp', 'speed_mult': 1.0, 'cost_mult': 1.0},
     'good': {'name': 'Gowy', 'speed_mult': 0.9, 'cost_mult': 1.1},
@@ -66,7 +64,6 @@ ROAD_CONDITIONS = {
     'poor': {'name': 'Erbet', 'speed_mult': 0.5, 'cost_mult': 1.5},
 }
 
-# HOWA ŞERTLERI
 WEATHER_CONDITIONS = {
     'sunny': {'name': 'Güneşli', 'speed_mult': 1.0},
     'cloudy': {'name': 'Bulutly', 'speed_mult': 0.95},
@@ -75,7 +72,6 @@ WEATHER_CONDITIONS = {
     'foggy': {'name': 'Dumanlyk', 'speed_mult': 0.6},
 }
 
-# TRAFFIK DEREJELERI
 def get_traffic_level(hour=None):
     if hour is None:
         hour = datetime.now().hour
@@ -87,7 +83,6 @@ def get_traffic_level(hour=None):
     else:
         return {'level': 'light', 'name': 'Ýeňil traffik', 'mult': 1.0}
 
-# NLP PARSER
 class RouteNLP:
     def __init__(self):
         self.keywords = {
